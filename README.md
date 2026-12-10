@@ -1,70 +1,53 @@
-# ServidorTCP_Java
+# Servidor TCP en Java
 
-## Descripción
+Comunicación cliente-servidor con sockets TCP. El cliente se identifica con su nombre y envía mensajes; el servidor responde con un eco y muestra el nombre del cliente junto a cada mensaje. El servidor atiende a varios clientes a la vez, uno por hilo.
 
-Este proyecto implementa una comunicación cliente-servidor utilizando sockets TCP en Java. El cliente envía mensajes al servidor, y el servidor responde con un eco del mensaje recibido. Además, el cliente debe proporcionar su nombre antes de conectarse, y el servidor muestra el nombre del cliente junto con cada mensaje enviado.
+## Funcionalidades
 
-## Estructura del Proyecto
+- Servidor concurrente en el puerto **8050**.
+- Identificación del cliente por nombre antes de enviar mensajes.
+- Eco de los mensajes recibidos.
+- Registro en consola de quién envía cada mensaje.
 
-- **ClienteTCP.java**: Implementa la lógica del cliente TCP. Solicita el nombre del usuario y envía mensajes al servidor.
-- **ServidorTCP.java**: Implementa la lógica del servidor TCP. Escucha conexiones de clientes y responde a los mensajes recibidos.
+## Stack
+
+- Java (JDK 8 o superior)
+- `java.net.ServerSocket` / `Socket`
+- Hilos (`Thread`)
+
+## Estructura
+
+```
+src/ServidorTCP.java   # ServerSocket + ClientHandler por hilo
+src/ClienteTCP.java    # conexión, nombre y envío de mensajes
+bin/                   # clases compiladas
+```
 
 ## Requisitos
 
-- Java Development Kit (JDK) instalado.
-- Entorno de desarrollo para ejecutar programas en Java.
-- Puerto 8050 disponible en la máquina donde se ejecutará el servidor.
+- JDK instalado (`javac` y `java` en el PATH).
+- Puerto 8050 libre en la máquina del servidor.
 
-## Cómo Ejecutar
+## Compilar y ejecutar
 
-### Servidor
-1. Navega al directorio del proyecto.
-2. Compila el archivo `ServidorTCP.java`:
-   ```bash
-   javac src/ServidorTCP.java
-   ```
-3. Ejecuta el servidor:
-   ```bash
-   java -cp bin ServidorTCP
-   ```
-4. El servidor estará escuchando en el puerto `8050`.
-
-### Cliente
-1. Navega al directorio del proyecto.
-2. Compila el archivo `ClienteTCP.java`:
-   ```bash
-   javac src/ClienteTCP.java
-   ```
-3. Ejecuta el cliente:
-   ```bash
-   java -cp bin ClienteTCP
-   ```
-4. Ingresa tu nombre cuando se te solicite y comienza a enviar mensajes al servidor.
-
-## Ejemplo de Uso
-
-### Cliente
-```plaintext
-Por favor, ingresa tu nombre: Maglep
-Bienvenido, Magleo. Conectando al servidor...
-Escribe un mensaje para enviar al servidor (o 'adios' para salir):
-Hola mundo desde Java
-Respuesta del servidor: Servidor dice: Eco -> Juan: Hola
+```bash
+mkdir -p bin
+javac -d bin src/ServidorTCP.java src/ClienteTCP.java
 ```
 
-### Servidor
-```plaintext
-Servidor TCP iniciado. Esperando clientes en el puerto 8050...
-¡Cliente conectado desde 127.0.0.1!
-Magleo: Hola mundo desde Java
+Servidor:
+
+```bash
+java -cp bin ServidorTCP
+```
+
+Cliente (en otra terminal):
+
+```bash
+java -cp bin ClienteTCP
 ```
 
 ## Notas
 
-- El cliente puede enviar múltiples mensajes al servidor hasta que escriba `adios` para cerrar la conexión.
-- El servidor maneja múltiples clientes simultáneamente utilizando hilos.
-
-## Autor
-Magleo Medina 
-
-Este proyecto fue desarrollado como parte de un ejercicio de la materia de telecomunicaciones dictada por el Ing. Germain Salazar.
+- El servidor escucha en todas las interfaces; para probar entre máquinas, abre el puerto 8050 en el firewall.
+- No hay protocolo binario ni cifrado: es un ejercicio de sockets con texto plano.
